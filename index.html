@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoList</title>
+    <link rel="icon" href="check-list.png" type="png">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>ToDo List</h1>
+    <input id="inp"> &nbsp; &nbsp; &nbsp;
+    <button onclick="update()" class="btn">ADD</button>
+    <ul id="ul">
+    </ul>
+    <script>
+        var ul = document.getElementById("ul")
+        var inp = document.getElementById("inp")
+        function update()
+        {
+            if (inp.value === "") 
+            {
+                alert("Enter something")
+                return
+            }
+            else
+            {
+                var list = document.createElement("li")
+                var bbtn = document.createElement("button")
+                list.textContent = inp.value
+                bbtn.textContent = "Del"
+                bbtn.className = "btn"
+                bbtn.onclick = function(event){
+                    del(event)
+                }
+                list.append(bbtn)
+                ul.append(list)
+                inp.value = ""
+            }
+        }
+        function del(event)
+        {
+            event.target.parentElement.remove()
+        }
+    </script>
+</body>
+</html>
